@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>互动页面</title>
+  <style>
+   body {
+      margin: 0;
+      padding: 0;
+      background-color: pink;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .text-container {
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #333;
+    }
+    .button-container1 {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+    }
+    .button-container2 {
+      width: 50%;
+      display: flex;
+      gap: 10px;
+    }
+    
+    .btn1 {
+      background-color: #add8e6; /* 淡蓝色 */
+      border: none;
+      border-radius: 20px; /* 圆角 */
+      padding: 15px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      width: 10%;
+      box-sizing: border-box;
+      margin: 0 auto;
+    }
+    
+    .btn2 {
+      background-color: #dc77d7;
+      border: none;
+      border-radius: 20px; /* 圆角 */
+      padding: 15px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      width: 20%;
+      box-sizing: border-box;
+      margin: 0 auto;
+    }
+    
+    .btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="text-container">点我偷看秦浩翔洗澡</div>
+  <div class="button-container1">
+    <button class="btn1" onclick="window.location.href='https://val.qq.com/main.html'">请点我~</button>
+  </div>
+  <!-- 换行 -->
+  <br>
+  <div class="button-container2">
+    <button class="btn2" onclick="enlargeFirstButton()">不看</button>
+  </div>
+  
+  <script>
+    
+   function enlargeFirstButton() {
+        const firstBtn = document.querySelector('.button-container1 .btn1:first-child');
+        // 获取当前宽高（使用getComputedStyle获取计算后的值）
+        const computedStyle = window.getComputedStyle(firstBtn);
+        let currentWidth = parseInt(computedStyle.width);
+        let currentHeight = parseInt(computedStyle.height);
+        
+        // 每次点击增加宽20px、高10px
+        currentWidth += 80;
+        currentHeight += 40;
+        
+        // 设置新的宽高
+        firstBtn.style.width = currentWidth + 'px';
+        firstBtn.style.height = currentHeight + 'px';
+        
+        // 添加过渡动画效果
+        firstBtn.style.transition = 'width 0.3s ease, height 0.3s ease';
+    }
+  </script>
+</body>
+</html>
